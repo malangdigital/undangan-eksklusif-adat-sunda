@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan VIP - Camel & Silver Sundanese</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts CDN -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --camel-dark: #8A6E45;
+            --camel-light: #C19A6B;
+            --sand-bg: #FDFBF7;
+            --silver-dark: #757575;
+            --silver-light: #E5E4E2;
+            --silver-metallic: #BCC6CC;
+            --slate-dark: #2F363F;
+            --text-main: #2C2C2C;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #e2e8f0;
+            color: var(--text-main);
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Mobile Frame Constraint */
+        #mobileFrame {
+            width: 100%;
+            max-width: 480px;
+            background-color: transparent; 
+            box-shadow: 0 0 30px rgba(0,0,0,0.15);
+            position: relative;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* EFEK BACKGROUND DIAM (FIXED BG) + OVERLAY COKLAT BURAM */
+        #fixedBg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 480px;
+            height: 100%;
+            z-index: 0; 
+            background-image: url('rangga&citra.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        /* Overlay coklat buram di atas foto diam */
+        #fixedBg::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(138, 110, 69, 0.85); /* Warna Coklat Camel 85% Opacity */
+            backdrop-filter: blur(2px);
+        }
+
+        /* Cover Constraint */
+        .mobile-cover {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 480px;
+            height: 100vh;
+            z-index: 40;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: transform 1s ease-in-out;
+            overflow: hidden;
+        }
+
+        /* Typography */
+        .font-script { font-family: 'Great Vibes', cursive; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        .font-cinzel { font-family: 'Cinzel', serif; }
+
+        /* Warna Solid Menggantikan Gradasi agar tidak glitch terpotong */
+        .text-camel-solid { color: #8A6E45; }
+        .text-silver-solid { color: #E5E4E2; }
+
+        /* FIX: Border Metallic diganti jadi solid border agar sudut bisa tumpul (rounded) */
+        .border-metallic {
+            border: 1px solid rgba(193, 154, 107, 0.8); /* Warna Camel Light semi transparan */
+        }
+
+        /* CSS untuk Ornamen Pojok (Corner) */
+        .event-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .card-corner {
+            position: absolute;
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            z-index: 5;
+            pointer-events: none;
+            opacity: 0.9;
+        }
+        .corner-tl { top: 5px; left: 5px; }
+        .corner-tr { top: 5px; right: 5px; transform: scaleX(-1); }
+        .corner-bl { bottom: 5px; left: 5px; transform: scaleY(-1); }
+        .corner-br { bottom: 5px; right: 5px; transform: scale(-1, -1); }
+
+        /* Aset Acak yang Berserakan */
+        .scattered-asset {
+            position: absolute;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: var(--sand-bg); }
+        ::-webkit-scrollbar-thumb { background: var(--camel-light); border-radius: 4px; }
+
+        /* Music Button - FIX: Bingkai persegi dihapus, muter dihapus */
+        #musicBtn {
+            position: fixed;
+            top: 20px;
+            right: max(20px, calc(50% - 240px + 20px));
+            z-index: 50;
+        }
+
+        /* Masonry Gallery */
+        .masonry-grid { column-count: 2; column-gap: 10px; }
+        .masonry-item {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: block;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid var(--silver-light);
+        }
+        .masonry-item:hover { opacity: 0.9; transform: scale(1.02); }
+
+        /* Toast */
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            width: max-content;
+            max-width: 90%;
+        }
+        .toast { transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55), opacity 0.5s ease; }
+        .lightbox-modal { transition: opacity 0.3s ease; }
+
+        /* Timeline VIP */
+        .timeline-line {
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--camel-light), var(--silver-light));
+        }
+
+        /* Class Solid Background untuk Section (Warna Krem Pasir) */
+        .bg-solid-sand { background-color: rgba(253, 251, 247, 0.98); }
+    </style>
+</head>
+<body>
+
+    <!-- BACKGROUND FIXED (Diam saat scroll + Overlay Coklat Buram) -->
+    <div id="fixedBg"></div>
+
+    <!-- FRAME MOBILE VIEW -->
+    <div id="mobileFrame">
+
+        <!-- MUSIC PLAYER (Bingkai persegi dihapus) -->
+        <div id="musicBtn" onclick="toggleMusic()" class="music-btn w-12 h-12 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-lg cursor-pointer hidden">
+            <i class="fas fa-music text-xl text-camel-solid"></i>
+        </div>
+        <audio id="bgMusic" loop>
+            <source src="lagu.mp3" type="audio/mpeg">
+        </audio>
+
+        <!-- TOAST NOTIFICATION -->
+        <div id="toast" class="toast bg-slate-800 text-white px-6 py-3 rounded-full shadow-lg opacity-0 pointer-events-none flex items-center gap-2">
+            <i class="fas fa-check-circle" style="color: #C19A6B;"></i>
+            <span id="toastMsg">Berhasil disalin!</span>
+        </div>
+
+        <!-- COVER / SPLASH SCREEN -->
+        <section id="cover" class="mobile-cover text-white" style="background-color: #2F363F;">
+            <img src="rangga&citra.png" alt="Cover BG" class="absolute inset-0 w-full h-full object-cover z-0" style="filter: sepia(30%) contrast(110%);">
+            <div class="absolute inset-0 z-10" style="background: linear-gradient(to bottom, rgba(47, 54, 63, 0.85), rgba(47, 54, 63, 0.95));"></div>
+            
+            <div class="relative z-30 px-6 fade-in visible w-full flex flex-col items-center justify-center h-full">
+                <img src="ornamen-cover.png" alt="Ornamen Silver" class="mx-auto w-40 mb-4 opacity-90" style="filter: grayscale(100%) brightness(1.5);">
+                
+                <p class="font-cinzel text-xs tracking-[0.3em] mb-2 text-silver-solid">THE WEDDING OF</p>
+                
+                <h1 class="font-script text-5xl text-white drop-shadow-lg leading-tight py-2">Rangga</h1>
+                <div class="font-script text-3xl my-1 text-silver-solid">&</div>
+                <h1 class="font-script text-5xl text-white drop-shadow-lg leading-tight py-2">Citra</h1>
+                
+                <p class="font-display italic mt-3 mb-4 text-sm" style="color: #C19A6B;">Kamis, 14 Februari 2027</p>
+                
+                <img src="divider-cover.png" alt="Divider" class="mx-auto w-32 my-2 opacity-80" style="filter: grayscale(100%) brightness(1.5);">
+                
+                <p class="text-[10px] uppercase tracking-widest mb-1 text-silver-solid">Kepada Yth.</p>
+                <p id="guestNameCover" class="font-display text-lg text-white font-semibold mb-5 px-4">Bapak/Ibu/Saudara/i</p>
+                
+                <button onclick="openInvitation()" class="font-semibold py-2 px-6 rounded-full transition duration-300 shadow-lg text-sm tracking-wider text-white" style="background: linear-gradient(to right, #8A6E45, #C19A6B); border: 1px solid #E5E4E2;">
+                    <i class="fas fa-envelope-open mr-2"></i> Buka Undangan
+                </button>
+            </div>
+        </section>
+
+        <!-- MAIN CONTENT -->
+        <main id="mainContent" class="hidden">
+
+            <!-- 1. KUTIPAN & DOA (SOLID) -->
+            <section class="fade-in min-h-screen flex flex-col items-center justify-center text-center px-6 py-20 relative z-10 bg-solid-sand">
+                
+                <!-- ASET RANDOM 1 -->
+                <img src="aset-all.png" alt="Aset 1" class="scattered-asset" style="top: 20px; right: -30px; width: 150px; transform: rotate(15deg);">
+                <!-- ASET RANDOM 2 -->
+                <img src="aset-all.png" alt="Aset 2" class="scattered-asset" style="bottom: 50px; left: -40px; width: 180px; transform: rotate(-20deg);">
+
+                <div class="max-w-md bg-white/95 p-8 rounded-2xl border-metallic shadow-lg relative z-10">
+                    <img src="ornamen-ayat.png" alt="Ayat" class="mx-auto w-20 mb-4 opacity-80" style="filter: sepia(20%);">
+                    <p class="font-display text-2xl mb-4 text-camel-solid">Bismillahirrahmanirrahim</p>
+                    <p class="text-slate-700 italic mb-4 leading-relaxed text-sm">
+                        "Dan di antara tanda-tanda kekuasaan-Nya diciptakan-Nya untukmu pasangan hidup dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang."
+                    </p>
+                    <p class="font-semibold tracking-wider text-sm text-camel-solid">Q.S. Ar-Rum: 21</p>
+                </div>
+            </section>
+
+            <!-- 2. PROFIL TUAN RUMAH (TRANSPARAN) -->
+            <section class="fade-in min-h-screen flex flex-col items-center justify-center px-6 py-20 relative z-10">
+                
+                <!-- ASET RANDOM 3 -->
+                <img src="aset-all.png" alt="Aset 3" class="scattered-asset" style="top: 10%; left: 5%; width: 120px; transform: rotate(45deg); opacity: 0.2;">
+                <!-- ASET RANDOM 4 (Tambahan) -->
+                <img src="aset-all.png" alt="Aset 4" class="scattered-asset" style="bottom: 15%; right: -20px; width: 140px; transform: rotate(-30deg); opacity: 0.2;">
+                <!-- ASET RANDOM 5 (Tambahan) -->
+                <img src="aset-all.png" alt="Aset 5" class="scattered-asset" style="top: 40%; right: 10%; width: 90px; transform: rotate(-10deg); opacity: 0.15;">
+
+                <h2 class="font-script text-5xl text-white mb-2 relative z-10">Pasangan Bahagia</h2>
+                <p class="font-cinzel text-xs tracking-widest mb-10 uppercase relative z-10 text-silver-solid">Sampurasun</p>
+
+                <div class="flex flex-col gap-12 items-center justify-center relative z-10">
+                    <div class="text-center">
+                        <div class="w-40 h-40 rounded-full mx-auto mb-4 border-4 shadow-lg overflow-hidden bg-slate-100" style="border-color: #E5E4E2;">
+                            <img src="rangga.png" alt="Rangga" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="font-display text-2xl font-semibold text-white">Rangga Wijaya</h3>
+                        <p class="text-sm text-slate-100 mt-2">Putra dari Bapak [Nama Bapak]<br>& Ibu [Nama Ibu]</p>
+                    </div>
+
+                    <div class="font-script text-4xl text-white">&</div>
+
+                    <div class="text-center">
+                        <div class="w-40 h-40 rounded-full mx-auto mb-4 border-4 shadow-lg overflow-hidden bg-slate-100" style="border-color: #E5E4E2;">
+                            <img src="citra.png" alt="Citra" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="font-display text-2xl font-semibold text-white">Citra Kirana</h3>
+                        <p class="text-sm text-slate-100 mt-2">Putri dari Bapak [Nama Bapak]<br>& Ibu [Nama Ibu]</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. LOVE STORY / TIMELINE (SOLID) -->
+            <section class="fade-in min-h-screen flex flex-col items-center justify-center px-6 py-20 relative z-10 bg-solid-sand">
+                
+                <!-- ASET RANDOM 6 (Tambahan) -->
+                <img src="aset-all.png" alt="Aset 6" class="scattered-asset" style="top: 5%; right: -40px; width: 150px; transform: rotate(-45deg);">
+                <!-- ASET RANDOM 7 (Tambahan) -->
+                <img src="aset-all.png" alt="Aset 7" class="scattered-asset" style="bottom: 10%; left: -30px; width: 120px; transform: rotate(25deg);">
+
+                <h2 class="font-display text-3xl text-camel-solid mb-2 relative z-10">Perjalanan Cinta</h2>
+                <div class="w-20 h-px my-4 relative z-10" style="background: #C19A6B;"></div>
+
+                <div class="w-full max-w-md relative pl-12 z-10">
+                    <div class="timeline-line"></div>
+                    
+                    <div class="relative mb-10">
+                        <div class="absolute -left-12 top-0 w-8 h-8 rounded-full flex items-center justify-center border-2 bg-white shadow" style="border-color: #C19A6B;">
+                            <i class="fas fa-heart text-xs text-camel-solid"></i>
+                        </div>
+                        <h4 class="font-display text-xl text-camel-solid">Pertemuan Awal</h4>
+                        <p class="text-xs mb-2 text-camel-solid">Januari 2020</p>
+                        <p class="text-sm text-slate-700">Kami dipertemukan dalam sebuah acara keluarga besar yang akhirnya menjadi awal mula kisah kami.</p>
+                    </div>
+
+                    <div class="relative mb-10">
+                        <div class="absolute -left-12 top-0 w-8 h-8 rounded-full flex items-center justify-center border-2 bg-white shadow" style="border-color: #C19A6B;">
+                            <i class="fas fa-ring text-xs text-camel-solid"></i>
+                        </div>
+                        <h4 class="font-display text-xl text-camel-solid">Lamaran</h4>
+                        <p class="text-xs mb-2 text-camel-solid">Agustus 2026</p>
+                        <p class="text-sm text-slate-700">Langkah pastu kami ambil untuk mempertemukan kedua keluarga dalam acara lamaran yang penuh makna.</p>
+                    </div>
+
+                    <div class="relative">
+                        <div class="absolute -left-12 top-0 w-8 h-8 rounded-full flex items-center justify-center border-2 bg-white shadow" style="border-color: #C19A6B;">
+                            <i class="fas fa-infinity text-xs text-camel-solid"></i>
+                        </div>
+                        <h4 class="font-display text-xl text-camel-solid">Hari Pernikahan</h4>
+                        <p class="text-xs mb-2 text-camel-solid">Februari 2027</p>
+                        <p class="text-sm text-slate-700">Hari yang dinanti, menyatukan dua keluarga dalam ikatan suci pernikahan yang abadi.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. DETAIL ACARA & COUNTDOWN (TRANSPARAN) -->
+            <section class="fade-in min-h-screen flex flex-col items-center justify-center px-6 py-20 relative z-10">
+                
+                <!-- ASET RANDOM 8 -->
+                <img src="aset-all.png" alt="Aset 8" class="scattered-asset" style="top: 5%; right: -50px; width: 200px; transform: rotate(10deg);">
+
+                <h2 class="font-display text-3xl text-white mb-2 relative z-10">Rangkaian Acara</h2>
+                <div class="w-20 h-px my-4 relative z-10" style="background: #E5E4E2;"></div>
+                
+                <div id="countdown" class="flex gap-3 justify-center mb-12 relative z-10">
+                    <div class="text-center bg-white/90 backdrop-blur-sm rounded-xl p-3 w-16 shadow-sm">
+                        <span id="days" class="block font-display text-2xl font-bold text-camel-solid">00</span>
+                        <span class="text-[10px] text-slate-600 uppercase">Hari</span>
+                    </div>
+                    <div class="text-center bg-white/90 backdrop-blur-sm rounded-xl p-3 w-16 shadow-sm">
+                        <span id="hours" class="block font-display text-2xl font-bold text-camel-solid">00</span>
+                        <span class="text-[10px] text-slate-600 uppercase">Jam</span>
+                    </div>
+                    <div class="text-center bg-white/90 backdrop-blur-sm rounded-xl p-3 w-16 shadow-sm">
+                        <span id="minutes" class="block font-display text-2xl font-bold text-camel-solid">00</span>
+                        <span class="text-[10px] text-slate-600 uppercase">Menit</span>
+                    </div>
+                    <div class="text-center bg-white/90 backdrop-blur-sm rounded-xl p-3 w-16 shadow-sm">
+                        <span id="seconds" class="block font-display text-2xl font-bold text-camel-solid">00</span>
+                        <span class="text-[10px] text-slate-600 uppercase">Detik</span>
+                    </div>
+                </div>
+
+                <!-- Event Card dengan Corner -->
+                <div class="event-card max-w-md w-full bg-white/95 backdrop-blur-md rounded-2xl shadow-lg border-metallic p-10 text-center relative z-10">
+                    <!-- ASET: 4 Ornamen Pojok (Corner) -->
+                    <img src="corner.png" alt="Corner" class="card-corner corner-tl" style="filter: sepia(20%);">
+                    <img src="corner.png" alt="Corner" class="card-corner corner-tr" style="filter: sepia(20%);">
+                    <img src="corner.png" alt="Corner" class="card-corner corner-bl" style="filter: sepia(20%);">
+                    <img src="corner.png" alt="Corner" class="card-corner corner-br" style="filter: sepia(20%);">
+
+                    <div class="relative z-10">
+                        <div class="mb-8">
+                            <i class="fas fa-mosque text-2xl mb-3 text-camel-solid"></i>
+                            <h3 class="font-display text-xl font-semibold text-camel-solid">Akad Nikah</h3>
+                            <p class="text-slate-700 mt-2 text-sm">Kamis, 14 Februari 2027<br>08.00 - 10.00 WIB</p>
+                        </div>
+                        
+                        <div class="border-t border-dashed my-6" style="border-color: #C19A6B;"></div>
+                        
+                        <div class="mb-8">
+                            <i class="fas fa-utensils text-2xl mb-3 text-camel-solid"></i>
+                            <h3 class="font-display text-xl font-semibold text-camel-solid">Resepsi</h3>
+                            <p class="text-slate-700 mt-2 text-sm">Kamis, 14 Februari 2027<br>11.00 - 16.00 WIB</p>
+                        </div>
+
+                        <div class="border-t border-dashed my-6" style="border-color: #C19A6B;"></div>
+                        
+                        <div>
+                            <i class="fas fa-map-marker-alt text-2xl mb-3 text-camel-solid"></i>
+                            <h3 class="font-display text-xl font-semibold text-camel-solid">Lembah Tumpang Resort Malang</h3>
+                            <p class="text-slate-700 mt-2 text-sm">Jl. Raya Tumpang, Kec. Tumpang, Kabupaten Malang, Jawa Timur</p>
+                            
+                            <div class="flex flex-col gap-3 mt-6">
+                                <a href="https://maps.google.com/?q=Lembah+Tumpang+Resort+Malang" target="_blank" class="text-white text-xs font-semibold py-2 px-6 rounded-full transition" style="background: linear-gradient(to right, #8A6E45, #C19A6B);">
+                                    <i class="fas fa-directions mr-2"></i> Buka Petunjuk Arah
+                                </a>
+                                <a href="https://www.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Rangga+%26+Citra&dates=20270214T010000Z/20270214T090000Z&details=Akad+dan+Resepsi&location=Lembah+Tumpang+Resort+Malang" target="_blank" class="bg-transparent border border-metallic hover:bg-camel-light/10 text-xs font-semibold py-2 px-6 rounded-full transition text-camel-solid">
+                                    <i class="fas fa-calendar-plus mr-2"></i> Simpan ke Kalender
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 rounded-xl overflow-hidden shadow-sm border" style="border-color: #C19A6B;">
+                            <iframe src="https://www.google.com/maps?q=Lembah+Tumpang+Resort+Malang&output=embed" width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. EMBED VIDEO (SOLID) -->
+            <section class="fade-in min-h-screen flex flex-col items-center justify-center px-6 py-20 relative z-10 bg-solid-sand">
+                
+                <!-- ASET RANDOM 9 (Tambahan) -->
+                <img src="aset-all.png" alt="Aset 9" class="scattered-asset" style="bottom: 15%; right: -30px; width: 140px; transform: rotate(170deg);">
+                <!-- ASET RANDOM 10 (Tambahan) -->
+                <img src="aset-all.png" alt="Aset 10" class="scattered-asset" style="top: 20%; left: -20px; width: 110px; transform: rotate(-80deg);">
+
+                <h2 class="font-display text-3xl text-camel-solid mb-2 relative z-10">Teaser Prewedding</h2>
+                <div class="w-20 h-px my-4 relative z-10" style="background: #C19A6B;"></div>
+                
+                <div class="w-full max-w-md p-2 bg-white/95 rounded-2xl shadow-lg border-metallic relative z-10">
+                    <div class="relative overflow-hidden rounded-xl" style="padding-top: 56.25%;">
+                        <iframe class="absolute top-0 left-0 w-full h-full" src="prewedding.mp4" title="Video Prewedding" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. GALERI FOTO (TRANSPARAN) -->
+            <section class="fade-in min-h-screen flex flex-col items-center justify-center px-6 py-20 relative z-10">
+                
+                <!-- ASET RANDOM 11 (Tambahan) -->
+                <img src="aset-all.png" alt="Aset 11" class="scattered-asset" style="top: 10%; left: -40px; width: 160px; transform: rotate(-60deg); opacity: 0.2;">
+                <!-- ASET RANDOM 12 (Tambahan) -->
+                <img src="aset-all.png" alt="Aset 12" class="scattered-asset" style="bottom: 5%; right: -20px; width: 130px; transform: rotate(95deg); opacity: 0.2;">
+
+                <h2 class="font-display text-3xl text-white mb-2 relative z-10">Galeri Eksklusif</h2>
+                <div class="w-20 h-px my-4 relative z-10" style="background: #E5E4E2;"></div>
+                <p class="text-slate-100 mb-10 text-center text-sm max-w-md relative z-10">Momen kebahagiaan yang abadi dalam bingkai foto.</p>
+
+                <div class="masonry-grid w-full max-w-md relative z-10">
+                    <img src="galeri1.png" onclick="openLightbox(this.src)" class="masonry-item" alt="1">
+                    <img src="galeri2.png" onclick="openLightbox(this.src)" class="masonry-item" alt="2">
+                    <img src="galeri3.png" onclick="openLightbox(this.src)" class="masonry-item" alt="3">
+                    <img src="galeri4.png" onclick="openLightbox(this.src)" class="masonry-item" alt="4">
+                </div>
+            </section>
+
+            <!-- 7. KIRIM KADO FISIK & AMPELOP DIGITAL (SOLID) -->
+            <section class="fade-in min-h-screen flex flex-col items-center justify-center px-6 py-20 relative z-10 bg-solid-sand">
+                
+                <!-- ASET RANDOM 13 (Tambahan) -->
+                <img src="aset-all.png" alt="Aset 13" class="scattered-asset" style="top: 10%; left: -30px; width: 150px; transform: rotate(80deg);">
+                <!-- ASET RANDOM 14 -->
+                <img src="aset-all.png" alt="Aset 14" class="scattered-asset" style="bottom: 10%; right: -20px; width: 140px; transform: rotate(-15deg);">
+
+                <h2 class="font-display text-3xl text-camel-solid mb-2 relative z-10">Tanda Kasih</h2>
+                <div class="w-20 h-px my-4 relative z-10" style="background: #C19A6B;"></div>
+                <p class="text-slate-700 mb-10 text-center text-sm max-w-md relative z-10">Doa restu Anda adalah hadiah terindah. Namun, jika ingin memberikan tanda kasih, silakan melalui:</p>
+
+                <div class="w-full max-w-md bg-white/95 rounded-2xl shadow-lg border-metallic p-6 mb-6 text-center relative z-10">
+                    <i class="fas fa-gift text-2xl mb-3 text-camel-solid"></i>
+                    <h3 class="font-display text-xl font-semibold text-camel-solid mb-2">Kirim Kado Fisik</h3>
+                    <p class="text-sm text-slate-700 mb-4" id="alamatKado">
+                        Jl. Cipta Karya No. 12, RT 03/RW 05, Kelurahan Harmoni, Kota Bandung, Jawa Barat 40115
+                    </p>
+                    <button onclick="copyText(document.getElementById('alamatKado').innerText)" class="bg-transparent border border-metallic hover:bg-camel-light/10 text-xs font-semibold py-2 px-6 rounded-full transition text-camel-solid">
+                        <i class="fas fa-copy mr-2"></i> Salin Alamat Lengkap
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 gap-4 w-full max-w-md relative z-10">
+                    <div class="bg-white/95 border-metallic rounded-xl p-6 text-center shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="text-center sm:text-left">
+                            <p class="text-sm text-slate-600 mb-1">Bank BCA</p>
+                            <p class="font-display text-lg font-bold tracking-wider text-camel-solid">1234567890</p>
+                            <p class="text-xs text-slate-500 mt-1">a.n. Rangga Wijaya</p>
+                        </div>
+                        <button onclick="copyText('1234567890')" class="text-white text-sm py-2 px-4 rounded-full transition" style="background: linear-gradient(to right, #8A6E45, #C19A6B);">
+                            <i class="fas fa-copy mr-1"></i> Salin
+                        </button>
+                    </div>
+                    <div class="bg-white/95 border-metallic rounded-xl p-6 text-center shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="text-center sm:text-left">
+                            <p class="text-sm text-slate-600 mb-1">Bank Mandiri</p>
+                            <p class="font-display text-lg font-bold tracking-wider text-camel-solid">0987654321</p>
+                            <p class="text-xs text-slate-500 mt-1">a.n. Citra Kirana</p>
+                        </div>
+                        <button onclick="copyText('0987654321')" class="text-white text-sm py-2 px-4 rounded-full transition" style="background: linear-gradient(to right, #8A6E45, #C19A6B);">
+                            <i class="fas fa-copy mr-1"></i> Salin
+                        </button>
+                    </div>
+                    
+                    <!-- TAMBAHAN: QRIS -->
+                    <div class="bg-white/95 border-metallic rounded-xl p-6 text-center shadow-sm flex flex-col items-center gap-3">
+                        <p class="text-sm text-slate-600 mb-1">Scan via QRIS</p>
+                        <div class="w-40 h-40 bg-white border rounded-lg flex items-center justify-center overflow-hidden shadow-sm p-2" style="border-color: #C19A6B;">
+                            <!-- ASET DIGITAL: Ganti src di bawah dengan foto QRIS Anda -->
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=QRIS-Placeholder" alt="QRIS" class="w-full h-full object-contain">
+                        </div>
+                        <p class="text-xs text-slate-500 mt-2">a.n. Rangga Wijaya</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. RSVP & BUKU TAMU (TRANSPARAN) -->
+            <section class="fade-in min-h-screen flex flex-col items-center justify-center px-6 py-20 relative z-10">
+                
+                <!-- ASET RANDOM 15 (Tambahan) -->
+                <img src="aset-all.png" alt="Aset 15" class="scattered-asset" style="top: 10%; right: -30px; width: 140px; transform: rotate(-110deg); opacity: 0.2;">
+                <!-- ASET RANDOM 16 (Tambahan) -->
+                <img src="aset-all.png" alt="Aset 16" class="scattered-asset" style="bottom: 5%; left: -20px; width: 120px; transform: rotate(45deg); opacity: 0.2;">
+
+                <h2 class="font-display text-3xl text-white mb-2 relative z-10">Ucapan & Doa</h2>
+                <div class="w-20 h-px my-4 relative z-10" style="background: #E5E4E2;"></div>
+                <p class="text-slate-100 mb-10 text-center text-sm max-w-md relative z-10">Wilujeng Sumping! Silakan tinggalkan ucapan dan doa restu untuk kami.</p>
+
+                <div class="w-full max-w-md bg-white/95 backdrop-blur-md rounded-2xl shadow-lg border-metallic p-6 mb-8 relative z-10">
+                    <form id="rsvpForm" onsubmit="submitRSVP(event)">
+                        <input type="text" id="nama" class="w-full mb-3 px-4 py-3 rounded-lg focus:outline-none bg-blue-50/50 text-sm border" placeholder="Nama Anda" required style="border-color: #C19A6B;">
+                        
+                        <select id="kehadiran" class="w-full mb-3 px-4 py-3 rounded-lg focus:outline-none bg-blue-50/50 text-sm border" required style="border-color: #C19A6B;">
+                            <option value="">Konfirmasi Kehadiran</option>
+                            <option value="Hadir">Insya Allah Hadir</option>
+                            <option value="Berhalangan">Mohon maaf belum bisa hadir</option>
+                            <option value="Ragu">Masih Ragu</option>
+                        </select>
+
+                        <input type="number" id="jumlahTamu" class="w-full mb-3 px-4 py-3 rounded-lg focus:outline-none bg-blue-50/50 text-sm border" placeholder="Jumlah Tamu (misal: 1)" min="1" required style="border-color: #C19A6B;">
+                        
+                        <textarea id="ucapan" class="w-full mb-3 px-4 py-3 rounded-lg focus:outline-none bg-blue-50/50 text-sm border" rows="4" placeholder="Tulis ucapan dan doa terbaik Anda..." required style="border-color: #C19A6B;"></textarea>
+                        
+                        <button type="submit" id="submitBtn" class="w-full text-white font-semibold py-3 rounded-lg transition text-sm" style="background: linear-gradient(to right, #8A6E45, #C19A6B);">
+                            <i class="fas fa-paper-plane mr-2"></i> Kirim Ucapan
+                        </button>
+                    </form>
+                </div>
+
+                <div id="commentList" class="w-full max-w-md space-y-4 max-h-[500px] overflow-y-auto pb-4 relative z-10">
+                    <div class="text-center text-slate-100 text-sm">Memuat ucapan...</div>
+                </div>
+            </section>
+
+            <!-- FOOTER (SOLID DARK) -->
+            <footer class="text-white text-center py-12 px-6 relative overflow-hidden" style="background: rgba(47, 54, 63, 0.98); backdrop-filter: blur(10px);">
+                
+                <!-- ASET RANDOM 17 -->
+                <img src="aset-all.png" alt="Aset 17" class="scattered-asset" style="top: 20px; left: 50%; transform: translateX(-50%) rotate(0deg); width: 200px; opacity: 0.2;">
+
+                <div class="relative z-10">
+                    <img src="ornamen-footer.png" alt="Penutup" class="mx-auto w-20 mb-6 opacity-90" style="filter: grayscale(100%) brightness(1.5);">
+                    
+                    <h2 class="font-script text-4xl mb-4 text-silver-solid">Rangga & Citra</h2>
+                    <p class="text-slate-300 text-sm mb-8">Hatur nuhun pisan atas doa dan kehadirannya.</p>
+                    <p class="text-xs text-slate-500 opacity-50">created with love by malangdigital.com</p>
+                </div>
+            </footer>
+
+        </main>
+
+        <!-- LIGHTBOX MODAL -->
+        <div id="lightbox" class="lightbox-modal fixed inset-0 bg-black/90 z-[60] hidden flex items-center justify-center p-4" onclick="closeLightbox()">
+            <img id="lightboxImg" src="" class="max-w-full max-h-full rounded-lg shadow-2xl">
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // 1. URL Parameter Guest Name
+        function getGuestName() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const name = urlParams.get('to');
+            const guestNameElement = document.getElementById('guestNameCover');
+            if (name) {
+                guestNameElement.textContent = decodeURIComponent(name.replace(/\+/g, ' '));
+            }
+        }
+        getGuestName();
+
+        // 2. Buka Undangan & Play Music
+        const music = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        const musicIcon = musicBtn.querySelector('i'); // Ambil elemen ikon di dalam tombol
+
+        function openInvitation() {
+            const cover = document.getElementById('cover');
+            const mainContent = document.getElementById('mainContent');
+            
+            cover.style.transform = "translateY(-100%)";
+            
+            setTimeout(() => {
+                cover.style.display = 'none';
+                mainContent.classList.remove('hidden');
+                music.play().then(() => {
+                    musicBtn.classList.remove('hidden');
+                    // Ganti ikon dari Music ke Pause
+                    musicIcon.classList.remove('fa-music');
+                    musicIcon.classList.add('fa-pause');
+                }).catch(err => console.log("Autoplay blocked:", err));
+                window.scrollTo(0, 0);
+            }, 1000);
+        }
+
+        // 3. Toggle Music (Tanpa Muter, Cuma Ganti Ikon)
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                musicIcon.classList.remove('fa-music');
+                musicIcon.classList.add('fa-pause');
+            } else {
+                music.pause();
+                musicIcon.classList.remove('fa-pause');
+                musicIcon.classList.add('fa-music');
+            }
+        }
+
+        // 4. Countdown Timer
+        const targetDate = new Date("February 14, 2027 08:00:00+07:00").getTime();
+        const countdownInterval = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance < 0) {
+                clearInterval(countdownInterval);
+                document.getElementById('countdown').innerHTML = "<p class='font-semibold text-sm text-white'>Acara sedang berlangsung!</p>";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerText = days < 10 ? '0' + days : days;
+            document.getElementById('hours').innerText = hours < 10 ? '0' + hours : hours;
+            document.getElementById('minutes').innerText = minutes < 10 ? '0' + minutes : minutes;
+            document.getElementById('seconds').innerText = seconds < 10 ? '0' + seconds : seconds;
+        }, 1000);
+
+        // 5. Lightbox Gallery
+        function openLightbox(src) {
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightbox').classList.remove('hidden');
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('hidden');
+        }
+
+        // 6. Copy & Toast
+        function copyText(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast("Berhasil disalin!");
+            }).catch(err => console.error('Failed to copy: ', err));
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            toast.style.opacity = '1';
+            toast.style.transform = 'translateX(-50%) translateY(-10px) scale(1)';
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(-50%) translateY(0) scale(0.9)';
+            }, 3000);
+        }
+
+        // 7. Fade In
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
+
+        // 8. Google Script RSVP
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyeyqAVqT272KdijFrCeY-tcvOKkyH1mksQgP9JUxnGuPI1vgsVFHoKj6ABR2NHygOi/exec";
+
+        async function submitRSVP(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            btn.innerText = "Mengirim...";
+            btn.disabled = true;
+
+            const data = {
+                nama: document.getElementById('nama').value,
+                kehadiran: document.getElementById('kehadiran').value,
+                jumlah_tamu: document.getElementById('jumlahTamu').value,
+                ucapan: document.getElementById('ucapan').value
+            };
+
+            try {
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                addCommentToDOM(data);
+                document.getElementById('rsvpForm').reset();
+                showToast("Terima kasih! Ucapan Anda telah terkirim.");
+                btn.innerText = "Kirim Ucapan";
+                btn.disabled = false;
+            } catch (error) {
+                console.error('Error:', error);
+                showToast("Maaf, terjadi kesalahan.");
+                btn.innerText = "Kirim Ucapan";
+                btn.disabled = false;
+            }
+        }
+
+        function addCommentToDOM(data) {
+            const commentList = document.getElementById('commentList');
+            const loadingText = commentList.querySelector('.text-center.text-slate-100');
+            if(loadingText) loadingText.remove();
+
+            const commentHTML = `
+                <div class="bg-white/95 rounded-xl p-4 shadow-sm border" style="border-color: #C19A6B50;">
+                    <div class="flex justify-between items-center mb-2">
+                        <h4 class="font-semibold text-slate-800 text-sm">${data.nama}</h4>
+                        <span class="text-xs px-2 py-1 rounded-full text-camel-solid" style="background: #C19A6B30;">${data.kehadiran}</span>
+                    </div>
+                    <p class="text-slate-700 text-sm">${data.ucapan}</p>
+                    <p class="text-xs text-slate-500 mt-2"><i class="fas fa-users mr-1"></i> ${data.jumlah_tamu} Tamu</p>
+                </div>
+            `;
+            commentList.insertAdjacentHTML('afterbegin', commentHTML);
+        }
+
+        async function loadComments() {
+            const commentList = document.getElementById('commentList');
+            commentList.innerHTML = "<div class='text-center text-slate-100 text-sm'>Memuat ucapan...</div>";
+            try {
+                const response = await fetch(GOOGLE_SCRIPT_URL);
+                const data = await response.json();
+                if (!Array.isArray(data) || data.length === 0) {
+                    commentList.innerHTML = "<div class='text-center text-slate-100 text-sm'>Jadilah yang pertama mengucapkan selamat!</div>";
+                    return;
+                }
+                commentList.innerHTML = "";
+                data.forEach(item => {
+                    const commentData = {
+                        nama: item.nama,
+                        kehadiran: item.kehadiran,
+                        jumlah_tamu: item.jumlah_tamu || "1",
+                        ucapan: item.ucapan
+                    };
+                    addCommentToDOM(commentData);
+                });
+            } catch (error) {
+                console.error('Error loading comments:', error);
+                commentList.innerHTML = "<div class='text-center text-slate-100 text-sm'>Gagal memuat ucapan.</div>";
+            }
+        }
+        window.onload = loadComments;
+    </script>
+</body>
+</html>
