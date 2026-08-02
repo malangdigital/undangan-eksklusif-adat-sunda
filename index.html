@@ -532,7 +532,7 @@
                     <form id="rsvpForm" onsubmit="submitRSVP(event)">
                         <input type="text" id="nama" class="w-full mb-3 px-4 py-3 rounded-lg focus:outline-none bg-blue-50/50 text-sm border" placeholder="Nama Anda" required style="border-color: #C19A6B;">
                         
-                        <select id="kehadiran" class="w-full mb-3 px-4 py-3 rounded-lg focus:outline-none bg-blue-50/50 text-sm border" required style="border-color: #C19A6B;">
+                        <select id="kehadiran" class="w-full mb-3 px-4 py-3 rounded-lg focus:outline-none bg-blue-50/50 text-sm border" required onchange="handleKehadiranChange()" style="border-color: #C19A6B;">
                             <option value="">Konfirmasi Kehadiran</option>
                             <option value="Hadir">Insya Allah Hadir</option>
                             <option value="Berhalangan">Mohon maaf belum bisa hadir</option>
@@ -643,6 +643,30 @@
                 music.pause();
                 musicIcon.classList.remove('fa-pause');
                 musicIcon.classList.add('fa-music');
+            }
+        }
+
+        // Fungsi dinamis untuk Jumlah Tamu
+        function handleKehadiranChange() {
+            const kehadiran = document.getElementById('kehadiran');
+            const jumlahTamu = document.getElementById('jumlahTamu');
+            
+            if (kehadiran.value === 'Berhalangan') {
+                // Jika berhalangan, set nilai 0, disable input, dan hapus wajib isi
+                jumlahTamu.value = 0;
+                jumlahTamu.min = 0;
+                jumlahTamu.required = false;
+                jumlahTamu.readOnly = true;
+                jumlahTamu.classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                // Jika hadir/ragu, kembalikan normal
+                if (jumlahTamu.value == 0) {
+                    jumlahTamu.value = ''; // Kosongkan lagi jika sebelumnya 0
+                }
+                jumlahTamu.min = 1;
+                jumlahTamu.required = true;
+                jumlahTamu.readOnly = false;
+                jumlahTamu.classList.remove('opacity-50', 'cursor-not-allowed');
             }
         }
 
