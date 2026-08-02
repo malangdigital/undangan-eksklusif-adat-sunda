@@ -842,7 +842,7 @@
             commentList.insertAdjacentHTML('afterbegin', commentHTML);
         }
 
-        async function loadComments() {
+            async function loadComments() {
             const commentList = document.getElementById('commentList');
             commentList.innerHTML = "<div class='text-center text-slate-100 text-sm'>Memuat ucapan...</div>";
             try {
@@ -854,10 +854,18 @@
                 }
                 commentList.innerHTML = "";
                 data.forEach(item => {
+                    // FIX BUG: Cek manual jika Berhalangan, pastikan nilainya 0
+                    let jumlahTamu = item.jumlah_tamu;
+                    if (item.kehadiran === "Berhalangan") {
+                        jumlahTamu = "0";
+                    } else if (!jumlahTamu || jumlahTamu === "") {
+                        jumlahTamu = "1";
+                    }
+
                     const commentData = {
                         nama: item.nama,
                         kehadiran: item.kehadiran,
-                        jumlah_tamu: item.jumlah_tamu || "1",
+                        jumlah_tamu: jumlahTamu,
                         ucapan: item.ucapan
                     };
                     addCommentToDOM(commentData);
